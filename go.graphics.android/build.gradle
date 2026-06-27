@@ -7,6 +7,8 @@ def shaderJavaOutputDir = 'src/generated/java'
 def shaderResOutputDir = 'src/generated/resources'
 
 android {
+    namespace 'go.graphics.android'
+
     compileSdkVersion rootProject.ext.androidCompileSdkVersion
     buildToolsVersion rootProject.ext.androidBuildToolsVersion
 

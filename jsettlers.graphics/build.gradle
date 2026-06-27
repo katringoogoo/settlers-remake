@@ -37,4 +37,4 @@ task generateLayouts(dependsOn: tasks.getByPath(':jsettlers.graphics:layoutbuild
     outputs.dir file(layoutsFolder)
 }
 
-tasks.getByPath(":jsettlers.graphics:layoutbuilder:compileJava").dependsOn(tasks.getByPath(":jsettlers.common:copyMainResources"))
+tasks.getByPath(":jsettlers.graphics:layoutbuilder:compileJava").dependsOn(tasks.getByPath(":jsettlers.common:processResources"))

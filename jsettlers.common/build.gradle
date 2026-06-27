@@ -12,13 +12,14 @@ def generatedTexturesJavaDirectory = generatedDirectory + 'textures/java'
 def generatedTexturesResourcesDirectory = generatedDirectory + 'textures/resources'
 
 
-task compileTextures(type: TextureGenerationTask) {
+tasks.register('compileTextures', TextureGenerationTask) {
+//    dependsOn(":jsettlers.common.processResources")
     resourceDirectory = file('raw_images_for_textures')
     generatedSourcesDirectory = file(generatedTexturesJavaDirectory)
     generatedResourcesDirectory = file(generatedTexturesResourcesDirectory)
 }
 
-task findGitRevision {
+tasks.register('findGitRevision') {
     def commitFile = file(generatedCommitInfoDirectory + 'jsettlers/common/CommitInfo.java')
 
     FileRepositoryBuilder builder = new FileRepositoryBuilder()
@@ -58,6 +59,10 @@ compileJava {
     dependsOn findGitRevision
 }
 
+processResources {
+    dependsOn compileTextures
+}
+
 clean {
     delete generatedDirectory
 }
@@ -65,8 +70,4 @@ clean {
 dependencies {
     api project(':go.graphics')
     testImplementation project(':jsettlers.testutils')
-}
-
-copyMainResources {
-    dependsOn compileTextures
 }

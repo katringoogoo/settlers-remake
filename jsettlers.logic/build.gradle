@@ -30,7 +30,7 @@ dependencies {
 }
 
 compileJava {
-	dependsOn tasks.getByPath(":jsettlers.common:copyMainResources")
+	dependsOn tasks.getByPath(":jsettlers.common:processResources")
 }
 
 test {

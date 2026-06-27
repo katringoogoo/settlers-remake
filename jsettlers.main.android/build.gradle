@@ -30,6 +30,8 @@ ext {
 }
 
 android {
+    namespace "jsettlers.main.android"
+
     compileSdkVersion rootProject.ext.androidCompileSdkVersion
     buildToolsVersion rootProject.ext.androidBuildToolsVersion
 
