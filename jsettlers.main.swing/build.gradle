@@ -60,6 +60,7 @@ jar {
 
 shadowJar {
 	archiveBaseName = 'JSettlers'
+	archiveClassifier = ''
 
 	dependsOn copyDependencies
 }
